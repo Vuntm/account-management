@@ -38,7 +38,8 @@ export type LoginEvent = {
 
 export const PERMISSION_LABEL: Record<Permission, string> = { 1: 'Xem', 2: 'Sửa', 3: 'Quản lý' };
 
-export const DEFAULT_SERVER = 'http://localhost:3000';
+// Production API; developers type http://localhost:3000 into the login form instead.
+export const DEFAULT_SERVER = 'https://vault.vuntm03.work.gd';
 const serverItem = storage.defineItem<string>('local:server', { fallback: DEFAULT_SERVER });
 // Session storage: cleared when the browser closes, never written to disk.
 const authItem = storage.defineItem<{ token: string; user: User } | null>('session:auth', { fallback: null });

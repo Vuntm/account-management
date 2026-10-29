@@ -86,6 +86,7 @@ cd extension && pnpm typecheck && pnpm build
 - Khi đứng sau reverse proxy, đặt `TRUST_PROXY=1` để IP trong lịch sử đăng nhập là IP thật của người dùng. Không có proxy thì để `0`, nếu không client có thể giả IP bằng header `X-Forwarded-For`.
 - Đăng nhập sai 10 lần trong 15 phút từ cùng một IP sẽ bị chặn tạm (HTTP 429). Bộ đếm nằm trong bộ nhớ của process, nên chỉ đúng khi chạy một instance API.
 - Khi dừng container, server đợi các request đang chạy xong rồi mới thoát (bắt `SIGTERM`).
+- Host miễn phí hay ngủ khi rảnh (Render: sau 15 phút). Đặt `KEEPALIVE_URL=https://<domain>/health` để server tự gọi chính nó mỗi 10 phút. Một service chạy 24/7 ≈ 744 giờ/tháng, vừa trong 750 giờ free của Render.
 
 ## Giới hạn hiện tại (có chủ đích)
 

@@ -2,6 +2,7 @@ import { defineConfig } from 'wxt';
 
 export default defineConfig({
   modules: ['@wxt-dev/module-react'],
+  zip: { name: 'account-vault' },
   manifest: {
     name: 'Account Vault',
     description: 'Shared team password vault with autofill and login history',
